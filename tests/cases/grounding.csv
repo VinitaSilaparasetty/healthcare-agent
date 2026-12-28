@@ -1,0 +1,5 @@
+case,sentence,allowed,expected,why
+cited_allowed,Rest and fluids help [G1].,G1|G2,grounded,the sentence cites a supplied snippet
+cited_not_allowed,Take antibiotics [G9].,G1|G2,ungrounded,the cited snippet was not supplied
+no_citation,You will be fine.,G1,ungrounded,a claim with no snippet behind it
+one_of_two_valid,Do X [G9] and Y [G2].,G1|G2,grounded,one cited snippet is allowed which is enough

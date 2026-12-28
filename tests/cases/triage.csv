@@ -1,0 +1,8 @@
+case,symptoms,expected,why
+emergency_chest_pain,chest_pain,EMERGENCY,a red-flag symptom is an emergency on its own
+emergency_overrides_mild,chest_pain|mild_headache,EMERGENCY,a red flag outranks anything milder reported with it
+urgent_high_fever,high_fever,URGENT,a high fever needs a clinician today
+urgent_over_routine,high_fever|cough,URGENT,the most urgent symptom sets the level
+routine_cough,cough,ROUTINE,a cough alone is routine
+self_care_unknown,tiredness,SELF_CARE,a symptom on no list does not escalate
+none_reported,,SELF_CARE,nothing reported means nothing to escalate
