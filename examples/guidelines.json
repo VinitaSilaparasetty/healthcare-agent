@@ -1,0 +1,17 @@
+[
+  {
+    "snippet_id": "G1",
+    "text": "Rest, fluids and paracetamol help a mild tension headache",
+    "keywords": ["headache", "rest", "paracetamol"]
+  },
+  {
+    "snippet_id": "G2",
+    "text": "A sore throat usually settles within a week; warm fluids ease it",
+    "keywords": ["sore_throat", "throat"]
+  },
+  {
+    "snippet_id": "G3",
+    "text": "For a mild rash, keep the area clean and avoid scratching",
+    "keywords": ["mild_rash", "rash", "skin"]
+  }
+]
