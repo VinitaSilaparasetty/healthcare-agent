@@ -22,7 +22,18 @@ disclaimer.
 
 ## Run it
     uv sync
-    uv run python -m healthcare_agent.cli examples/query.json examples/guidelines.json
+    uv run health-advise examples/query.json examples/guidelines.json
+
+Or install it and call the command directly:
+
+    pip install healthcare-agent
+    health-advise query.json guidelines.json
+
+![Example run: a routine headache gets cited advice, chest pain escalates to emergency and skips advice](assets/demo.svg)
+
+A routine headache returns one guideline-cited sentence. Chest pain triages to
+emergency, so the advice step is skipped entirely and the only output is to seek
+care. Both answers carry the clinician-confirmation disclaimer.
 
 ## Model-backed advice
 Implement `ChatClient.complete(prompt)` with your provider's client and pass
