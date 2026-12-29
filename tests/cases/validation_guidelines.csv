@@ -1,0 +1,13 @@
+case,raw,expected
+valid_minimal,"[{""snippet_id"": ""G1"", ""text"": ""Rest and fluids help""}]",ok
+valid_full,"[{""snippet_id"": ""G1"", ""text"": ""Rest helps"", ""keywords"": [""rest"", ""fluids""]}]",ok
+valid_empty_list,"[]",ok
+not_list,"{""snippet_id"": ""G1""}",root
+row_not_object,"[""G1""]",row
+missing_snippet_id,"[{""text"": ""Rest helps""}]",snippet_id
+empty_snippet_id,"[{""snippet_id"": ""  "", ""text"": ""Rest helps""}]",snippet_id
+snippet_id_not_string,"[{""snippet_id"": 1, ""text"": ""Rest helps""}]",snippet_id
+missing_text,"[{""snippet_id"": ""G1""}]",text
+empty_text,"[{""snippet_id"": ""G1"", ""text"": ""   ""}]",text
+keywords_not_list,"[{""snippet_id"": ""G1"", ""text"": ""Rest"", ""keywords"": ""rest""}]",keywords
+keyword_not_string,"[{""snippet_id"": ""G1"", ""text"": ""Rest"", ""keywords"": [1]}]",keywords

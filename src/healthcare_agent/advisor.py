@@ -8,10 +8,14 @@ through the grounding guardrail before anyone sees it.
 
 from __future__ import annotations
 
+import logging
 from collections.abc import Sequence
 from typing import Protocol
 
+from healthcare_agent.llm.errors import LlmError
 from healthcare_agent.models import Guideline, PatientQuery
+
+_LOGGER = logging.getLogger(__name__)
 
 
 class Advisor(Protocol):
@@ -73,3 +77,26 @@ class LlmAdvisor:
         """Ask the model for advice; grounding is enforced later in the pipeline."""
         reply = self._client.complete(build_prompt(query, guidelines))
         return [line.strip() for line in reply.splitlines() if line.strip()]
+
+
+class FallbackAdvisor:
+    """Try a primary advisor, falling back to a second one on any LlmError.
+
+    The model path can time out or be unreachable; when it raises, the
+    rule-based path still drafts advice, so a patient is never left with no
+    answer because the model is down. Either way the pipeline still sends the
+    draft through grounding, so the fallback cannot bypass the guardrail.
+    """
+
+    def __init__(self, primary: Advisor, fallback: Advisor) -> None:
+        """Store the preferred advisor and the one used when it raises."""
+        self._primary = primary
+        self._fallback = fallback
+
+    def advise(self, query: PatientQuery, guidelines: Sequence[Guideline]) -> list[str]:
+        """Return the primary draft, or the fallback's when the primary raises."""
+        try:
+            return self._primary.advise(query, guidelines)
+        except LlmError:
+            _LOGGER.warning("model advisor failed; using rule-based fallback")
+            return self._fallback.advise(query, guidelines)
