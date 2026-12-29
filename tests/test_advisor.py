@@ -1,4 +1,6 @@
-from healthcare_agent.advisor import LlmAdvisor, RuleBasedAdvisor
+from fakes import FailingClient, RecordingClient
+
+from healthcare_agent.advisor import FallbackAdvisor, LlmAdvisor, RuleBasedAdvisor
 from healthcare_agent.models import Guideline, PatientQuery
 
 GUIDELINES = (
@@ -34,3 +36,17 @@ def test_llm_splits_reply_into_sentences():
         PatientQuery((), "q"), GUIDELINES
     )
     assert advice == ["Line one [G1].", "Line two [G2]."]
+
+
+def test_fallback_uses_primary_when_it_succeeds():
+    primary = LlmAdvisor(RecordingClient(reply="Rest [G1]."))
+    advisor = FallbackAdvisor(primary, RuleBasedAdvisor())
+    advice = advisor.advise(PatientQuery((), "headache"), GUIDELINES)
+    assert advice == ["Rest [G1]."]
+
+
+def test_fallback_switches_to_rules_when_primary_raises():
+    advisor = FallbackAdvisor(LlmAdvisor(FailingClient()), RuleBasedAdvisor())
+    query = PatientQuery(symptoms=("mild_headache",), question="headache rest")
+    advice = advisor.advise(query, GUIDELINES)
+    assert any("[G1]" in sentence for sentence in advice)
