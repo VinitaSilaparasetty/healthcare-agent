@@ -1,0 +1,9 @@
+case,raw,expected
+valid_full,"{""symptoms"": [""chest_pain""], ""question"": ""is this serious""}",ok
+valid_empty_symptoms,"{""question"": ""just a question""}",ok
+valid_missing_question,"{""symptoms"": [""cough""]}",ok
+valid_empty_object,"{}",ok
+not_object,"[""chest_pain""]",root
+symptoms_not_list,"{""symptoms"": ""chest_pain""}",symptoms
+symptom_not_string,"{""symptoms"": [1]}",symptoms
+question_not_string,"{""symptoms"": [], ""question"": 5}",question

@@ -1,0 +1,5 @@
+case,max_attempts,backoff_seconds,expected_waits,why
+single_attempt,1,0.5,,one attempt means no retry and no wait
+two_attempts,2,1,1,the one retry waits the base backoff before it runs
+three_attempts,3,0.5,0.5|1.0,each retry doubles the previous wait
+four_attempts,4,0.25,0.25|0.5|1.0,backoff keeps doubling across three retries
